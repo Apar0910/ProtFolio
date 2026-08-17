@@ -1,0 +1,482 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ==========================================
+// ENUMS
+// ==========================================
+
+enum SkillLevel {
+  FAMILIAR
+  WORKING
+  PROFICIENT
+  ADVANCED
+  EXPERT
+}
+
+enum ProjectStatus {
+  CONCEPT
+  IN_PROGRESS
+  COMPLETED
+  ON_HOLD
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  PDF
+  MODEL_3D
+  DOCUMENT
+}
+
+enum LabType {
+  EXPERIMENT
+  PROTOTYPE
+  RESEARCH
+  CONCEPT
+  LEARNING
+}
+
+enum SocialPlatform {
+  LINKEDIN
+  GITHUB
+  INSTAGRAM
+  FACEBOOK
+  WHATSAPP
+  EMAIL
+  OTHER
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  IN_PROGRESS
+  CLOSED
+  ARCHIVED
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+// ==========================================
+// MODELS
+// ==========================================
+
+model Profile {
+  id             String   @id @default(uuid())
+  name           String
+  headline       String
+  shortBio       String   @db.Text
+  longBio        String   @db.Text
+  heroStatement  String   @db.Text
+  profileImage   String?
+  location       String
+  availability   String?
+  contactEmail   String
+  resume         String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model SkillCategory {
+  id          String   @id @default(uuid())
+  name        String
+  slug        String   @unique
+  description String?  @db.Text
+  icon        String?
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(true)
+  skills      Skill[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([slug])
+  @@index([sortOrder])
+}
+
+model Skill {
+  id              String               @id @default(uuid())
+  name            String
+  slug            String               @unique
+  description     String?              @db.Text
+  categoryId      String
+  category        SkillCategory        @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  level           SkillLevel
+  yearsExperience Float?
+  icon            String?
+  featured        Boolean              @default(false)
+  sortOrder       Int                  @default(0)
+  status          ContentStatus        @default(DRAFT)
+  publishedAt     DateTime?
+  deletedAt       DateTime?
+  projects        ProjectSkill[]
+  experiences     ExperienceSkill[]
+  certifications  CertificationSkill[]
+  labEntries      LabSkill[]
+  services        ServiceSkill[]
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  @@index([slug])
+  @@index([categoryId])
+  @@index([sortOrder])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model Project {
+  id               String         @id @default(uuid())
+  title            String
+  slug             String         @unique
+  shortDescription String         @db.Text
+  fullDescription  String         @db.Text
+  category         String?
+  date             DateTime
+  role             String?
+  team             String?
+  client           String?
+  problem          String?        @db.Text
+  approach         String?        @db.Text
+  solution         String?        @db.Text
+  results          String?        @db.Text
+  status           ProjectStatus
+  featured         Boolean        @default(false)
+  githubUrl        String?
+  liveUrl          String?
+  contentStatus    ContentStatus  @default(DRAFT)
+  publishedAt      DateTime?
+  deletedAt        DateTime?
+  skills           ProjectSkill[]
+  technologies     Technology[]   @relation("ProjectTechnologies")
+  media            Media[]        @relation("ProjectMedia")
+  services         Service[]      @relation("ProjectServices")
+  experiences      Experience[]   @relation("ProjectExperiences")
+  testimonials     Testimonial[]
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([slug])
+  @@index([status])
+  @@index([contentStatus])
+  @@index([deletedAt])
+}
+
+model Technology {
+  id          String     @id @default(uuid())
+  name        String
+  slug        String     @unique
+  category    String?
+  icon        String?
+  description String?    @db.Text
+  projects    Project[]  @relation("ProjectTechnologies")
+  labEntries  LabEntry[] @relation("LabEntryTechnologies")
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([slug])
+}
+
+model Media {
+  id             String          @id @default(uuid())
+  url            String
+  publicId       String?
+  type           MediaType
+  title          String?
+  description    String?         @db.Text
+  altText        String?
+  thumbnailUrl   String?
+  width          Int?
+  height         Int?
+  metadata       Json?
+  projects       Project[]       @relation("ProjectMedia")
+  labEntries     LabEntry[]      @relation("LabEntryMedia")
+  achievements   Achievement[]   @relation("AchievementMedia")
+  certifications Certification[] @relation("CertificationMedia")
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+}
+
+model Experience {
+  id              String            @id @default(uuid())
+  organization    String
+  position        String
+  location        String?
+  startDate       DateTime
+  endDate         DateTime?
+  current         Boolean           @default(false)
+  description     String            @db.Text
+  responsibilities String?          @db.Text
+  achievements    String?           @db.Text
+  status          ContentStatus     @default(DRAFT)
+  publishedAt     DateTime?
+  deletedAt       DateTime?
+  skills          ExperienceSkill[]
+  projects        Project[]         @relation("ProjectExperiences")
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  @@index([startDate])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model Education {
+  id           String    @id @default(uuid())
+  institution  String
+  degree       String
+  field        String
+  startDate    DateTime
+  endDate      DateTime?
+  grade        String?
+  description  String?   @db.Text
+  published    Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([startDate])
+}
+
+model Certification {
+  id               String               @id @default(uuid())
+  name             String
+  slug             String               @unique
+  issuer           String
+  issueDate        DateTime
+  expiryDate       DateTime?
+  credentialId     String?
+  credentialUrl    String?
+  certificateMedia String?
+  status           ContentStatus        @default(DRAFT)
+  publishedAt      DateTime?
+  deletedAt        DateTime?
+  skills           CertificationSkill[]
+  media            Media[]              @relation("CertificationMedia")
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+
+  @@index([issueDate])
+  @@index([slug])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model Achievement {
+  id           String        @id @default(uuid())
+  title        String
+  description  String        @db.Text
+  organization String?
+  date         DateTime
+  category     String?
+  featured     Boolean       @default(false)
+  status       ContentStatus @default(DRAFT)
+  publishedAt  DateTime?
+  deletedAt    DateTime?
+  media        Media[]       @relation("AchievementMedia")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([date])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model LabEntry {
+  id           String        @id @default(uuid())
+  title        String
+  slug         String        @unique
+  type         LabType
+  description  String        @db.Text
+  hypothesis   String?       @db.Text
+  process      String?       @db.Text
+  outcome      String?       @db.Text
+  lessons      String?       @db.Text
+  date         DateTime
+  featured     Boolean       @default(false)
+  status       ContentStatus @default(DRAFT)
+  publishedAt  DateTime?
+  deletedAt    DateTime?
+  skills       LabSkill[]
+  technologies Technology[]  @relation("LabEntryTechnologies")
+  media        Media[]       @relation("LabEntryMedia")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([slug])
+  @@index([date])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model Service {
+  id                 String         @id @default(uuid())
+  name               String
+  slug               String         @unique
+  description        String         @db.Text
+  detailedDescription String?        @db.Text
+  icon               String?
+  startingPrice      Float?
+  featured           Boolean        @default(false)
+  availability       String?
+  status             ContentStatus  @default(DRAFT)
+  publishedAt        DateTime?
+  deletedAt          DateTime?
+  skills             ServiceSkill[]
+  projects           Project[]      @relation("ProjectServices")
+  testimonials       Testimonial[]
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  @@index([slug])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model Testimonial {
+  id           String        @id @default(uuid())
+  name         String
+  designation  String?
+  organization String?
+  quote        String        @db.Text
+  photo        String?
+  projectId    String?
+  project      Project?      @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  serviceId    String?
+  service      Service?      @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  status       ContentStatus @default(DRAFT)
+  publishedAt  DateTime?
+  deletedAt    DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([projectId])
+  @@index([serviceId])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model SocialLink {
+  id           String         @id @default(uuid())
+  platform     SocialPlatform
+  url          String
+  username     String?
+  icon         String?
+  displayOrder Int            @default(0)
+  enabled      Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@index([displayOrder])
+}
+
+model ContactInquiry {
+  id        String        @id @default(uuid())
+  name      String
+  email     String
+  phone     String?
+  company   String?
+  subject   String?
+  message   String        @db.Text
+  service   String?
+  status    InquiryStatus @default(NEW)
+  isSpam    Boolean       @default(false)
+  spamScore Float?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([createdAt])
+  @@index([status])
+}
+
+model SiteSettings {
+  id                 String   @id @default("primary")
+  siteName           String   @default("AuRoneX")
+  tagline            String?
+  logo               String?
+  favicon            String?
+  defaultSEO         Json?
+  socialPreviewImage String?
+  contactEmail       String?
+  maintenanceMode    Boolean  @default(false)
+  analyticsSettings  Json?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+// ==========================================
+// EXPLICIT JOIN MODELS FOR SKILLS
+// ==========================================
+
+model ProjectSkill {
+  projectId    String
+  project      Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  skillId      String
+  skill        Skill      @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  contextLevel SkillLevel
+  context      String?    @db.Text
+  sortOrder    Int        @default(0)
+
+  @@id([projectId, skillId])
+  @@index([projectId])
+  @@index([skillId])
+}
+
+model ExperienceSkill {
+  experienceId String
+  experience   Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+  skillId      String
+  skill        Skill      @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  contextLevel SkillLevel
+  context      String?    @db.Text
+  sortOrder    Int        @default(0)
+
+  @@id([experienceId, skillId])
+  @@index([experienceId])
+  @@index([skillId])
+}
+
+model CertificationSkill {
+  certificationId String
+  certification   Certification @relation(fields: [certificationId], references: [id], onDelete: Cascade)
+  skillId         String
+  skill           Skill         @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  contextLevel    SkillLevel
+
+  @@id([certificationId, skillId])
+  @@index([certificationId])
+  @@index([skillId])
+}
+
+model LabSkill {
+  labEntryId   String
+  labEntry     LabEntry   @relation(fields: [labEntryId], references: [id], onDelete: Cascade)
+  skillId      String
+  skill        Skill      @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  contextLevel SkillLevel
+  context      String?    @db.Text
+  sortOrder    Int        @default(0)
+
+  @@id([labEntryId, skillId])
+  @@index([labEntryId])
+  @@index([skillId])
+}
+
+model ServiceSkill {
+  serviceId    String
+  service      Service    @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  skillId      String
+  skill        Skill      @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  contextLevel SkillLevel
+  context      String?    @db.Text
+  sortOrder    Int        @default(0)
+
+  @@id([serviceId, skillId])
+  @@index([serviceId])
+  @@index([skillId])
+}

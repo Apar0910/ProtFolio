@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* LIGHT THEME VARIABLES (Default) */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --muted-foreground: #64748b;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --border: #e2e8f0;
+  --border-focus: #0ea5e9;
+  
+  --primary: #0284c7;
+  --primary-foreground: #ffffff;
+  
+  --secondary: #ea580c;
+  --secondary-foreground: #ffffff;
+  
+  --accent: #0ea5e9;
+  --accent-glow: rgba(14, 165, 233, 0.08);
+  
+  --success: #10b981;
+  --warning: #f59e0b;
+  --destructive: #ef4444;
+  
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular;
+}
+
+/* DARK THEME VARIABLES */
+.dark {
+  --background: #080b10;
+  --foreground: #e2e8f0;
+  --muted-foreground: #94a3b8;
+  --surface: #0f1319;
+  --surface-hover: #161c24;
+  --border: #1d2430;
+  --border-focus: #38bdf8;
+  
+  --primary: #00f2fe;
+  --primary-foreground: #080b10;
+  
+  --secondary: #ff6b00;
+  --secondary-foreground: #ffffff;
+  
+  --accent: #0ea5e9;
+  --accent-glow: rgba(14, 165, 233, 0.15);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted-foreground: var(--muted-foreground);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-focus: var(--border-focus);
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-glow: var(--accent-glow);
+  
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition-property: background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+/* Custom visual atmosphere effects */
+.tech-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+}
+
+.dark .tech-grid {
+  background-image: 
+    linear-gradient(to right, rgba(29, 36, 48, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 36, 48, 0.25) 1px, transparent 1px);
+}
+
+.tech-dot {
+  background-size: 20px 20px;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+}
+
+.dark .tech-dot {
+  background-image: radial-gradient(rgba(29, 36, 48, 0.4) 1px, transparent 1px);
 }
