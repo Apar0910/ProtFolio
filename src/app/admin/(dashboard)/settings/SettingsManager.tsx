@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useActionState, startTransition } from 'react';
-import { SiteSettings } from '@prisma/client';
+import type { SiteSettings } from '@prisma/client';
 
 interface SettingsManagerProps {
   settings: SiteSettings | null;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Testimonial } from '@prisma/client';
+import type { Testimonial } from '@prisma/client';
 import { SectionHeading } from './UIPrimitives';
 
 interface TestimonialsPreviewProps {

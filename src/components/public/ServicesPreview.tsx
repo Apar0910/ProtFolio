@@ -1,5 +1,5 @@
 import React from 'react';
-import { Service } from '@prisma/client';
+import type { Service } from '@prisma/client';
 import { SectionHeading, Button } from './UIPrimitives';
 import Link from 'next/link';
 

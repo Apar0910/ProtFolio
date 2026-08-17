@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useActionState, startTransition } from 'react';
-import { Service, Skill, ServiceSkill, ContentStatus } from '@prisma/client';
+import type { Service, Skill, ServiceSkill } from '@prisma/client';
+import { ContentStatus } from '@/lib/constants';
 
 interface ServiceWithRelations extends Service {
   skills: ServiceSkill[];

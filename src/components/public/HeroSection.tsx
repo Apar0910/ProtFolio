@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Profile } from '@prisma/client';
+import type { Profile } from '@prisma/client';
 import { Button, Badge } from './UIPrimitives';
 
 interface HeroSectionProps {

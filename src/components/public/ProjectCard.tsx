@@ -1,5 +1,5 @@
 import React from 'react';
-import { Project, Technology, Media } from '@prisma/client';
+import type { Project, Technology, Media } from '@prisma/client';
 import { Badge } from './UIPrimitives';
 
 interface ProjectWithRelations extends Project {

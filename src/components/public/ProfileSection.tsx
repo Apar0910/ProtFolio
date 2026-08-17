@@ -1,5 +1,5 @@
 import React from 'react';
-import { Profile } from '@prisma/client';
+import type { Profile } from '@prisma/client';
 import { SectionHeading } from './UIPrimitives';
 
 interface ProfileSectionProps {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { SkillCategory, Skill, Technology } from '@prisma/client';
+import type { SkillCategory, Skill, Technology } from '@prisma/client';
 import { SectionHeading } from './UIPrimitives';
 
 interface SkillCategoryWithRelations extends SkillCategory {

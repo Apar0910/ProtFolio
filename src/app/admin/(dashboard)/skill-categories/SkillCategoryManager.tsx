@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useActionState, startTransition } from 'react';
-import { SkillCategory } from '@prisma/client';
+import type { SkillCategory } from '@prisma/client';
 
 interface SkillCategoryManagerProps {
   categories: SkillCategory[];

@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ContactInquiry, InquiryStatus } from '@prisma/client';
+import type { ContactInquiry } from '@prisma/client';
+import { InquiryStatus } from '@/lib/constants';
 
 interface InquiriesManagerProps {
   inquiries: ContactInquiry[];

@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { SocialLink } from '@prisma/client';
+import type { SocialLink } from '@prisma/client';
 import { Container } from './UIPrimitives';
 
 interface FooterProps {

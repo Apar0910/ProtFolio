@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useActionState, startTransition } from 'react';
-import { SocialLink, SocialPlatform } from '@prisma/client';
+import type { SocialLink } from '@prisma/client';
+import { SocialPlatform } from '@/lib/constants';
 
 interface SocialLinkManagerProps {
   socialLinks: SocialLink[];

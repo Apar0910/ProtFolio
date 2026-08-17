@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useActionState, startTransition } from 'react';
-import { LabEntry, Skill, Technology, Media, LabSkill, ContentStatus, LabType } from '@prisma/client';
+import type { LabEntry, Skill, Technology, Media, LabSkill } from '@prisma/client';
+import { ContentStatus, LabType } from '@/lib/constants';
 
 interface LabWithRelations extends LabEntry {
   skills: LabSkill[];

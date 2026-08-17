@@ -1,5 +1,5 @@
 import React from 'react';
-import { Experience } from '@prisma/client';
+import type { Experience } from '@prisma/client';
 import { SectionHeading } from './UIPrimitives';
 
 interface ExperiencePreviewProps {

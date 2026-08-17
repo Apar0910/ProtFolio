@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useActionState, startTransition } from 'react';
-import { Technology } from '@prisma/client';
+import type { Technology } from '@prisma/client';
 
 interface TechnologyManagerProps {
   technologies: Technology[];

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useActionState, startTransition } from 'react';
-import { Profile } from '@prisma/client';
+import type { Profile } from '@prisma/client';
 
 interface ProfileFormProps {
   profile: Profile | null;

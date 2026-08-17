@@ -1,5 +1,5 @@
 import React from 'react';
-import { Certification } from '@prisma/client';
+import type { Certification } from '@prisma/client';
 import { SectionHeading, Button } from './UIPrimitives';
 
 interface CertificationsSectionProps {

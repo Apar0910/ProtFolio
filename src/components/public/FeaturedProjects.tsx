@@ -1,5 +1,5 @@
 import React from 'react';
-import { Project, Technology, Media } from '@prisma/client';
+import type { Project, Technology, Media } from '@prisma/client';
 import { SectionHeading } from './UIPrimitives';
 import ProjectCard from './ProjectCard';
 

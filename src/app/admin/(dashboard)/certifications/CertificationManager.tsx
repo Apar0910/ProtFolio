@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useActionState, startTransition } from 'react';
-import { Certification, Skill, CertificationSkill, ContentStatus } from '@prisma/client';
+import type { Certification, Skill, CertificationSkill } from '@prisma/client';
+import { ContentStatus } from '@/lib/constants';
 
 interface CertificationWithSkills extends Certification {
   skills: CertificationSkill[];

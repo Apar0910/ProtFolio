@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useActionState, startTransition } from 'react';
-import { Experience, Skill, ExperienceSkill, ContentStatus } from '@prisma/client';
+import type { Experience, Skill, ExperienceSkill } from '@prisma/client';
+import { ContentStatus } from '@/lib/constants';
 
 interface ExperienceWithSkills extends Experience {
   skills: ExperienceSkill[];

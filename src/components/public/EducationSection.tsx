@@ -1,5 +1,5 @@
 import React from 'react';
-import { Education } from '@prisma/client';
+import type { Education } from '@prisma/client';
 import { SectionHeading } from './UIPrimitives';
 
 interface EducationSectionProps {

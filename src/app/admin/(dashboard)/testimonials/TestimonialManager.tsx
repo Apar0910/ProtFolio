@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useActionState, startTransition } from 'react';
-import { Testimonial, Project, Service, ContentStatus } from '@prisma/client';
+import type { Testimonial, Project, Service } from '@prisma/client';
+import { ContentStatus } from '@/lib/constants';
 
 interface TestimonialWithRelations extends Testimonial {
   project: Project | null;

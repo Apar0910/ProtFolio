@@ -1,5 +1,5 @@
 import React from 'react';
-import { LabEntry, Technology } from '@prisma/client';
+import type { LabEntry, Technology } from '@prisma/client';
 import { SectionHeading, Button, Badge } from './UIPrimitives';
 import Link from 'next/link';
 

@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useActionState, startTransition } from 'react';
-import { Project, Skill, Technology, Media, ProjectSkill, ContentStatus, ProjectStatus } from '@prisma/client';
+import type { Project, Skill, Technology, Media, ProjectSkill } from '@prisma/client';
+import { ContentStatus, ProjectStatus } from '@/lib/constants';
 
 interface ProjectWithRelations extends Project {
   skills: ProjectSkill[];

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useActionState, startTransition } from 'react';
-import { Education } from '@prisma/client';
+import type { Education } from '@prisma/client';
 
 interface EducationManagerProps {
   education: Education[];
